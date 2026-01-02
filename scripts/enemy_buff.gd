@@ -4,11 +4,10 @@ class_name EnemyBuff
 
 
 
-func process_damage(damage:Damage) -> Damage:
-	print("projctile from enemy")
-	if damage.source.get_groups().has("enemy"):
-		damage.damage = 0;
-	return damage;
+func process_damage(proj:Projectile2D) -> Projectile2D:
+	if proj.projectile_owner.get_groups().has("enemy"):
+		proj.damage = 0;
+	return proj;
 		
 
 # Called when the node enters the scene tree for the first time.

@@ -22,5 +22,5 @@ func changeHealth (delta: int) -> void:
 	else:
 		pass
 	
-	if (health == 0):
+	if (health <= 0):
 		OnDie.emit();

@@ -1,10 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://1ggtglgl0kvn"]
+[gd_scene load_steps=9 format=3 uid="uid://1ggtglgl0kvn"]
 
 [ext_resource type="Texture2D" uid="uid://bpf2twgeweu4g" path="res://assets/icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://eutfxpmyyjkv" path="res://scripts/player_controls.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://bc6862ehmgnwd" path="res://scenes/projectile.tscn" id="2_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://c65ut4j8wt130" path="res://scenes/hurtbox.tscn" id="4_hqtel"]
 [ext_resource type="PackedScene" uid="uid://b6pl8jt0eg64" path="res://health_bar.tscn" id="5_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://c1b8qk1x8b5c2" path="res://buff_switch.tscn" id="6_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://bu1ngxhruv171" path="res://red_projectile_buff.tscn" id="7_fjrip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(128, 128)
@@ -33,6 +35,14 @@ shape = SubResource("RectangleShape2D_onrkg")
 [node name="HealthBar" parent="." instance=ExtResource("5_qlg0r")]
 MAX_HEALTH = 5
 
+[node name="PlayerBuffSwitch" parent="." instance=ExtResource("6_tuyoq")]
+
+[node name="CardCooldown" type="Timer" parent="."]
+
+[node name="RedProjBuff" parent="." instance=ExtResource("7_fjrip")]
+
 [connection signal="timeout" from="FireCooldown" to="." method="_on_fire_cooldown_finish"]
-[connection signal="take_damage" from="Hurtbox" to="HealthBar" method="changeHealth" unbinds=1]
+[connection signal="damage_detected" from="Hurtbox" to="PlayerBuffSwitch" method="apply_damage_buffs"]
 [connection signal="OnDie" from="HealthBar" to="." method="on_die"]
+[connection signal="take_damage" from="PlayerBuffSwitch" to="HealthBar" method="changeHealth"]
+[connection signal="timeout" from="CardCooldown" to="." method="_on_card_cooldown_timeout"]

@@ -2,19 +2,27 @@ extends CharacterBody2D
 
 
 @onready var timer: Timer = $FireCooldown
+@onready var card_cooldown: Timer = $CardCooldown
+@onready var buffs: BuffSwitch = $PlayerBuffSwitch
 
 @export var projectile: PackedScene
 @export var speed: float = 500
 var look_angle
 
+# shooting properties
 var can_shoot := true
+var damage:int = 1
+var projectile_color = "#ffffff"
 
+# card properties
+var can_play := true;
+@onready var current_card: Buff = $RedProjBuff;
 
 func _ready() -> void:
 #	called when a node is instantiated
 	look_angle = 0.0
 	InputChecker.control_mode = ControlMode.MouseAndKeyboard
-	pass
+	
 	
 	
 func _process(_delta: float) -> void:
@@ -53,7 +61,8 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_pressed("fire") and can_shoot:
 		_handle_fire()
-		
+	if Input.is_action_just_pressed("play") and can_play:
+		_play_card()
 		
 
 func _handle_fire():
@@ -69,13 +78,24 @@ func _handle_fire():
 	proj.speed = 1000
 	proj.projectile_owner = self
 	proj.lifetime = 1.0
-	proj.damage = 1;
+	proj.damage = damage;
+	proj.modulate = projectile_color;
+	proj = buffs.apply_proj_buffs(proj);
 	get_tree().current_scene.add_child(proj)
 	
-
+func _play_card():
+	can_play = false;
+	card_cooldown.start();
+	buffs.add(current_card);
+	print("card played")
+	
 
 func _on_fire_cooldown_finish() -> void:
 	can_shoot = true
 
 func on_die()->void:
 	self.queue_free();
+
+
+func _on_card_cooldown_timeout() -> void:
+	can_play = true;

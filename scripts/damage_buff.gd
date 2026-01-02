@@ -10,5 +10,5 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func process_damage(damage:Damage) -> Damage:
-	return damage;
+func process_damage(proj:Projectile2D) -> Projectile2D:
+	return proj;
