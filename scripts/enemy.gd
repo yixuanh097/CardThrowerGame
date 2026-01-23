@@ -2,6 +2,12 @@ extends CharacterBody2D
 class_name Enemy
 
 @export var projectile_prefab: PackedScene
+@onready var buff_switch:= $BuffSwitch
+
+func _ready() -> void:
+	for child in buff_switch.get_children():
+		if child is Buff:
+			buff_switch.add(child)
 
 func _on_timer_timeout() -> void:
 	var proj = projectile_prefab.instantiate()

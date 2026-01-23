@@ -22,7 +22,6 @@ func _generate_enemy() -> void:
 	var new_enemy = enemy_type.instantiate();
 	new_enemy.position = spawn_pos;
 	add_child(new_enemy);
-	print(spawn_pos);
 	
 func _randomize_position() -> void:
 	# dont want enemy to be spwaned too near the player or too near to the previous enemy

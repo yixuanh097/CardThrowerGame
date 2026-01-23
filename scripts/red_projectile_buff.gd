@@ -17,6 +17,7 @@ func process_projectile(proj: Projectile2D):
 	return proj;
 
 func set_enable():
+	timer = get_node("Timer");
 	self.enable = true
 	timer.start(effective_time);
 

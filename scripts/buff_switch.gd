@@ -24,7 +24,7 @@ func add(new_buff: Buff):
 func get_damage_buffs() -> Array[Buff]:
 	var damage_buffs: Array[Buff] = [];
 	for buff in buffs:
-		if buff is DamageBuff:
+		if buff is DamageBuff && buff.enable:
 			damage_buffs.append(buff);
 		else:
 			pass

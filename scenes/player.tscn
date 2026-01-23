@@ -4,9 +4,9 @@
 [ext_resource type="Script" uid="uid://eutfxpmyyjkv" path="res://scripts/player_controls.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://bc6862ehmgnwd" path="res://scenes/projectile.tscn" id="2_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://c65ut4j8wt130" path="res://scenes/hurtbox.tscn" id="4_hqtel"]
-[ext_resource type="PackedScene" uid="uid://b6pl8jt0eg64" path="res://health_bar.tscn" id="5_qlg0r"]
-[ext_resource type="PackedScene" uid="uid://c1b8qk1x8b5c2" path="res://buff_switch.tscn" id="6_tuyoq"]
-[ext_resource type="PackedScene" uid="uid://bu1ngxhruv171" path="res://red_projectile_buff.tscn" id="7_fjrip"]
+[ext_resource type="PackedScene" uid="uid://b6pl8jt0eg64" path="res://scenes/health_bar.tscn" id="5_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://c1b8qk1x8b5c2" path="res://scenes/buff_switch.tscn" id="6_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://ci03s65nukc38" path="res://scenes/card_stack.tscn" id="7_fjrip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(128, 128)
@@ -39,7 +39,7 @@ MAX_HEALTH = 5
 
 [node name="CardCooldown" type="Timer" parent="."]
 
-[node name="RedProjBuff" parent="." instance=ExtResource("7_fjrip")]
+[node name="CardStack" parent="." instance=ExtResource("7_fjrip")]
 
 [connection signal="timeout" from="FireCooldown" to="." method="_on_fire_cooldown_finish"]
 [connection signal="damage_detected" from="Hurtbox" to="PlayerBuffSwitch" method="apply_damage_buffs"]

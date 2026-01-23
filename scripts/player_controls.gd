@@ -16,7 +16,7 @@ var projectile_color = "#ffffff"
 
 # card properties
 var can_play := true;
-@onready var current_card: Buff = $RedProjBuff;
+@onready var card_stack:CardStack = $CardStack;
 
 func _ready() -> void:
 #	called when a node is instantiated
@@ -86,8 +86,12 @@ func _handle_fire():
 func _play_card():
 	can_play = false;
 	card_cooldown.start();
-	buffs.add(current_card);
-	print("card played")
+	if (!card_stack.is_empty()):
+		var current_card = card_stack.flip();
+		buffs.add(current_card);
+		print("card played" + current_card.to_string())
+	else:
+		print("no more cards")
 	
 
 func _on_fire_cooldown_finish() -> void:
